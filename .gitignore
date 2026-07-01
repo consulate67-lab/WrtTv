@@ -1,10 +1,15 @@
 # Build outputs
-bin/
-obj/
-build/
+**/bin/
+**/obj/
+**/build/
+**/dist/
+**/.gradle/
+**/app/build/
 *.dll
 *.exe
 *.pdb
+*.apk
+*.aab
 
 # IDE
 .vs/
@@ -24,8 +29,15 @@ logs/
 
 # Environment
 .env
+.env.*
 *.local
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Node
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
