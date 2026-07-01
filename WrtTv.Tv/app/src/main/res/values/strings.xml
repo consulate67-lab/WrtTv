@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WrtTv</string>
+    <string name="title_processes">Prosesler</string>
+    <string name="title_machines">Makineler</string>
+    <string name="title_personnel">Personel</string>
+    <string name="title_settings">Ayarlar</string>
+    <string name="loading">Yükleniyor…</string>
+    <string name="error_loading">Veri yüklenirken hata oluştu</string>
+    <string name="no_data">Henüz veri yok</string>
+    <string name="job_orders">İş Emirleri</string>
+    <string name="completed_orders">Tamamlanan</string>
+    <string name="in_progress_orders">Devam Eden</string>
+    <string name="server_url">Sunucu Adresi</string>
+    <string name="company">Firma</string>
+    <string name="refresh_interval">Yenileme Aralığı</string>
+    <string name="save">Kaydet</string>
+    <string name="cancel">İptal</string>
+</resources>

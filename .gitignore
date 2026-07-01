@@ -1,0 +1,31 @@
+# Build outputs
+bin/
+obj/
+build/
+*.dll
+*.exe
+*.pdb
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+
+# Environment
+.env
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
