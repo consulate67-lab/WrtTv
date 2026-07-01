@@ -1,6 +1,7 @@
 -- =============================================
 -- WrtTv PostgreSQL Database Schema
 -- Version: 1.0
+-- Compatible with: Neon PostgreSQL, Standard PostgreSQL
 -- =============================================
 
 -- Drop existing tables if they exist (for fresh install)
@@ -21,14 +22,13 @@ CREATE TABLE erp_connections (
     database_name VARCHAR(100) NOT NULL,
     username VARCHAR(50),
     password VARCHAR(200),
-    auth_type INTEGER NOT NULL DEFAULT 0, -- 0 = Windows, 1 = SQL Server
+    auth_type INTEGER NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     last_tested_at TIMESTAMP,
     last_test_success BOOLEAN
 );
 
-COMMENT ON TABLE erp_connections IS 'ERP sistemlerinin SQL bağlantı bilgileri';
-COMMENT ON COLUMN erp_connections.auth_type IS '0 = Windows Authentication, 1 = SQL Server Authentication';
+CREATE INDEX idx_erp_connections_name ON erp_connections(name);
 
 -- =============================================
 -- Companies Table
@@ -47,7 +47,6 @@ CREATE TABLE companies (
     is_active BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-COMMENT ON TABLE companies IS 'Firma tanımları';
 CREATE INDEX idx_companies_is_active ON companies(is_active);
 CREATE INDEX idx_companies_name ON companies(name);
 
@@ -68,10 +67,8 @@ CREATE TABLE process_definitions (
     UNIQUE(company_id, code)
 );
 
-COMMENT ON TABLE process_definitions IS 'Proses tanımları';
 CREATE INDEX idx_processes_company_id ON process_definitions(company_id);
 CREATE INDEX idx_processes_code ON process_definitions(code);
-CREATE INDEX idx_processes_erp_code ON process_definitions(erp_process_code);
 
 -- =============================================
 -- Machine Definitions Table
@@ -90,10 +87,8 @@ CREATE TABLE machine_definitions (
     UNIQUE(company_id, code)
 );
 
-COMMENT ON TABLE machine_definitions IS 'Makine tanımları';
 CREATE INDEX idx_machines_company_id ON machine_definitions(company_id);
 CREATE INDEX idx_machines_code ON machine_definitions(code);
-CREATE INDEX idx_machines_erp_code ON machine_definitions(erp_machine_code);
 
 -- =============================================
 -- Personnel Definitions Table
@@ -112,13 +107,11 @@ CREATE TABLE personnel_definitions (
     UNIQUE(company_id, code)
 );
 
-COMMENT ON TABLE personnel_definitions IS 'Personel tanımları';
 CREATE INDEX idx_personnel_company_id ON personnel_definitions(company_id);
 CREATE INDEX idx_personnel_code ON personnel_definitions(code);
-CREATE INDEX idx_personnel_department ON personnel_definitions(department);
 
 -- =============================================
--- Sample Data (Optional - for testing)
+-- Sample Data (for testing)
 -- =============================================
 
 -- Sample ERP Connection
@@ -127,7 +120,7 @@ VALUES ('Demo ERP', 'localhost', 'erp_demo', 'sa', 'demo123', 1);
 
 -- Sample Company
 INSERT INTO companies (name, address, phone, email, rental_duration_minutes, default_erp_connection_id)
-VALUES ('Demo Firma', 'İstanbul / Türkiye', '02125551234', 'info@demofirma.com', 30, 1);
+VALUES ('Demo Firma', 'Istanbul / Turkiye', '02125551234', 'info@demofirma.com', 30, 1);
 
 -- Sample Processes
 INSERT INTO process_definitions (company_id, code, name, description, erp_process_code)
@@ -140,18 +133,12 @@ VALUES
 INSERT INTO machine_definitions (company_id, code, name, description, erp_machine_code)
 VALUES 
     (1, 'MCH001', 'CNC Kesim Makinesi 1', 'CNC Kesim makinesi', 'CNC-001'),
-    (1, 'MCH002', 'Dikiş Makinesi 1', 'Dikiş makinesi', 'DK-MCH-001'),
-    (1, 'MCH003', 'Dikiş Makinesi 2', 'Dikiş makinesi', 'DK-MCH-002');
+    (1, 'MCH002', 'Dikis Makinesi 1', 'Dikis makinesi', 'DK-MCH-001'),
+    (1, 'MCH003', 'Dikis Makinesi 2', 'Dikis makinesi', 'DK-MCH-002');
 
 -- Sample Personnel
 INSERT INTO personnel_definitions (company_id, code, name, department, erp_personnel_code)
 VALUES 
-    (1, 'PRS001', 'Ahmet Yılmaz', 'Üretim', 'PER-001'),
-    (1, 'PRS002', 'Mehmet Demir', 'Üretim', 'PER-002'),
-    (1, 'PRS003', 'Ayşe Kaya', 'Kalite Kontrol', 'PER-003');
-
--- =============================================
--- Grant Permissions (adjust as needed)
--- =============================================
--- GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO wrttv_user;
--- GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO wrttv_user;
+    (1, 'PRS001', 'Ahmet Yilmaz', 'Uretim', 'PER-001'),
+    (1, 'PRS002', 'Mehmet Demir', 'Uretim', 'PER-002'),
+    (1, 'PRS003', 'Ayse Kaya', 'Kalite Kontrol', 'PER-003');

@@ -9,10 +9,9 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// PostgreSQL Configuration
-// Connection string from environment variable or default
-var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL") 
-    ?? "Host=localhost;Database=wrttv;Username=postgres;Password=postgres";
+// Neon PostgreSQL Configuration
+var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
+    ?? "Host=ep-super-waterfall-asiy2ysg-pooler.c-4.eu-central-1.aws.neon.tech;Database=neondb;Username=neondb_owner;Password=npg_wpm7PTCIJed3;SslMode=Require";
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
